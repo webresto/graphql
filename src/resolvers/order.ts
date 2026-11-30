@@ -644,7 +644,8 @@ export async function getNewCart(context?: any, orderId?: string) {
         userId = (await JWTAuth.verify(context.connectionParams.authorization)).userId;
       }
     } catch (error) {
-      sails.log.error(`GQL > getNewCart JWT verify error:`,error)
+      // the session is over (JWTAuth.verify): the cart is a guest's
+      sails.log.debug(`GQL > getNewCart: no account by the token:`, error)
     }
 
     let order: any;

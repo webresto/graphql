@@ -33,8 +33,10 @@ export class JWTAuth {
        let jwtData = (jwt.verify(token, process.env.JWT_SECRET)) as JWTData
         decoded = jwtData.data
     } catch(err) {
-      sails.log.error(`JWT verify error: `, err)
-      throw err
+      // Expired, signed by another base, broken: the session is over for the client, as with a logged out device -
+      // one answer for all, the storefront and the app end the session by it. No failure of the server to log.
+      sails.log.debug(`JWT verify: ${err instanceof Error ? err.message : err}`)
+      throw `Logged in device not found`
     }
 
     if(decoded.userId && decoded.deviceId && decoded.sessionId) {
