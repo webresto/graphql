@@ -25,6 +25,10 @@ declare global {
         "http-api:create-newcart": [Order];
         "http-api:init-newcart": [Order];
         "http-api:before-response-order-update": [Order];
+        /** The customer changed the profile (`userUpdate`): the account as it is now and the fields they sent. */
+        "http-api:user-updated": [User, {
+            [field: string]: unknown;
+        }];
         /**
          * In this case, you need to specify PopulatedOrder
          */

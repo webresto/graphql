@@ -272,6 +272,8 @@ export default {
           );
 
           let user = await User.updateOne({ id: auth.userId }, payload.user)
+          // not awaited: a module passing the change on (an external system) does not hold the answer
+          void emitter.emit("http-api:user-updated", user, payload.user);
 
           let message: Message = {
             deviceId: null,
