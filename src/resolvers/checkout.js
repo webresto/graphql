@@ -212,12 +212,10 @@ exports.default = {
                     // carrying both — a stale value left behind here would be that refusal
                     // firing at a customer who had already switched modes.
                     order.maxWaitMinutes = typeof data.maxWaitMinutes === "number" ? data.maxWaitMinutes : null;
-                    // callback: boolean -call back to clarify details
-                    if (data.customData && data.customData.callback) {
-                        if (!order.customData)
-                            order.customData = {};
-                        order.customData.callback = data.customData.callback;
-                    }
+                    // what the checkout adds to the order: callback - call back to clarify details; a module reads its own keys
+                    // (a saved card to pay with)
+                    if (data.customData)
+                        order.customData = { ...order.customData, ...data.customData };
                     await Order.update({ id: order.id }, order).fetch();
                     await Order.check({ id: order.id }, data.customer, serviceType, address, data.paymentMethodId, userId, data.spendBonus !== undefined && userId !== null ? data.spendBonus : null, data.platform);
                     order = await Order.populate(data.orderId);
