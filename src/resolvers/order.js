@@ -115,8 +115,38 @@ graphqlHelper_2.default.addType(`#graphql
     message: Message
   }
   `);
+graphqlHelper_2.default.addType(`#graphql
+  """ A receipt of a placed order, kept by the RMS; the fiscal receipt is behind link """
+  type Receipt {
+    id: String!
+    """ the kind in the words of the RMS: a sale, a refund... """
+    type: String
+    """ ISO 8601 """
+    time: String
+    cash: Float!
+    cashless: Float!
+    link: String
+  }
+  `);
 exports.default = {
     Query: {
+        orderReceipts: {
+            def: `#graphql
+      """ The receipts of a placed order, asked of the RMS now: none yet, no RMS, or another's order - an empty list """
+      orderReceipts(orderId: String!): [Receipt!]!`,
+            fn: async function (parent, args, context) {
+                const order = await Order.findOne({ id: args.orderId });
+                if (!order || !(await (0, readsOrder_1.default)(order, context)))
+                    return [];
+                try {
+                    return await (await adapters_1.Adapter.getRMSAdapter()).orderReceipts(order);
+                }
+                catch (error) {
+                    sails.log.warn(`GQL > [orderReceipts] ${args.orderId}: ${error instanceof Error ? error.message : error}`);
+                    return [];
+                }
+            },
+        },
         orders: {
             def: `#graphql
       """ Returns multiple orders by array of orderIds: those of this device or of the signed-in account """

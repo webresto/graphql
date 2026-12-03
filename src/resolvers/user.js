@@ -5,6 +5,13 @@ const jwt_1 = require("../../lib/jwt");
 const graphqlHelper_1 = require("../../lib/graphqlHelper");
 const checkDeviceId_1 = require("../../lib/helper/checkDeviceId");
 const registrationRequired_1 = require("../../lib/helper/registrationRequired");
+const NotificationEventRegistry_1 = require("@webresto/core/lib/notifications/NotificationEventRegistry");
+/** the switches of the profile as the user gave them: the known ones with a yes or a no, nothing else */
+function notificationSettingsOf(given) {
+    if (!given || typeof given !== "object")
+        return null;
+    return Object.fromEntries(NotificationEventRegistry_1.NOTIFICATION_SETTINGS.filter((key) => typeof given[key] === "boolean").map((key) => [key, given[key]]));
+}
 graphqlHelper_1.default.addType(`#graphql
   type UserResponse {
     user: User
@@ -20,6 +27,8 @@ graphqlHelper_1.default.addType(`#graphql
     birthday: String
     customData: Json
     customFields: Json
+    "the notifications switched off in the profile, by switch (order-status, promo, bonus): order-status false and so on; another key is left out"
+    notificationSettings: Json
   }
   `);
 exports.default = {
@@ -188,7 +197,8 @@ exports.default = {
             fn: async (parent, payload, context) => {
                 try {
                     const auth = await jwt_1.JWTAuth.verify(context.connectionParams.authorization);
-                    let user = await User.updateOne({ id: auth.userId }, payload.user);
+                    const values = "notificationSettings" in payload.user ? { ...payload.user, notificationSettings: notificationSettingsOf(payload.user.notificationSettings ?? null) } : payload.user;
+                    let user = await User.updateOne({ id: auth.userId }, values);
                     // not awaited: a module passing the change on (an external system) does not hold the answer
                     void emitter.emit("http-api:user-updated", user, payload.user);
                     let message = {

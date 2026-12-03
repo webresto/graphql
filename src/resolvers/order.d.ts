@@ -18,6 +18,10 @@ type PromotionCodeApplyPayload = {
 };
 declare const _default: {
     Query: {
+        orderReceipts: {
+            def: string;
+            fn: (parent: any, args: any, context: any) => Promise<import("@webresto/core/adapters").RMSReceipt[]>;
+        };
         orders: {
             def: string;
             fn: (parent: any, args: any, context: any) => Promise<{

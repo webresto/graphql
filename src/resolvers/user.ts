@@ -5,6 +5,7 @@ import { Message, Action, Response } from "../../types/primitives";
 import graphqlHelper from "../../lib/graphqlHelper";
 import checkDeviceId from "../../lib/helper/checkDeviceId";
 import registrationRequired from "../../lib/helper/registrationRequired";
+import { NOTIFICATION_SETTINGS } from "@webresto/core/lib/notifications/NotificationEventRegistry";
 
 // define UserResponse
 interface UserResponse extends Response {
@@ -23,6 +24,13 @@ interface InputUser {
   customFields: {
     [key: string]: string | boolean | number;
   }
+  notificationSettings?: Record<string, unknown> | null
+}
+
+/** the switches of the profile as the user gave them: the known ones with a yes or a no, nothing else */
+function notificationSettingsOf(given: Record<string, unknown> | null): Record<string, boolean> | null {
+  if (!given || typeof given !== "object") return null;
+  return Object.fromEntries(NOTIFICATION_SETTINGS.filter((key) => typeof given[key] === "boolean").map((key) => [key, given[key] as boolean]));
 }
 
 graphqlHelper.addType(`#graphql
@@ -40,6 +48,8 @@ graphqlHelper.addType(`#graphql
     birthday: String
     customData: Json
     customFields: Json
+    "the notifications switched off in the profile, by switch (order-status, promo, bonus): order-status false and so on; another key is left out"
+    notificationSettings: Json
   }
   `);
 
@@ -271,7 +281,8 @@ export default {
             context.connectionParams.authorization
           );
 
-          let user = await User.updateOne({ id: auth.userId }, payload.user)
+          const values = "notificationSettings" in payload.user ? { ...payload.user, notificationSettings: notificationSettingsOf(payload.user.notificationSettings ?? null) } : payload.user;
+          let user = await User.updateOne({ id: auth.userId }, values)
           // not awaited: a module passing the change on (an external system) does not hold the answer
           void emitter.emit("http-api:user-updated", user, payload.user);
 
