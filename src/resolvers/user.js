@@ -27,7 +27,7 @@ graphqlHelper_1.default.addType(`#graphql
     birthday: String
     customData: Json
     customFields: Json
-    "the notifications switched off in the profile, by switch: { \"order-status\": false } - order-status, promo, bonus; another key is left out"
+    "the notifications switched off in the profile, by switch (order-status, promo, bonus): order-status false and so on; another key is left out"
     notificationSettings: Json
   }
   `);
