@@ -24,6 +24,7 @@ interface InputUser {
   customFields: {
     [key: string]: string | boolean | number;
   }
+  email?: string | null
   notificationSettings?: Record<string, unknown> | null
 }
 
@@ -48,6 +49,8 @@ graphqlHelper.addType(`#graphql
     birthday: String
     customData: Json
     customFields: Json
+    "the contact email of the profile, never a way in; an empty one clears it"
+    email: String
     "the notifications switched off in the profile, by switch (order-status, promo, bonus): order-status false and so on; another key is left out"
     notificationSettings: Json
   }
@@ -281,7 +284,11 @@ export default {
             context.connectionParams.authorization
           );
 
-          const values = "notificationSettings" in payload.user ? { ...payload.user, notificationSettings: notificationSettingsOf(payload.user.notificationSettings ?? null) } : payload.user;
+          const values = {
+            ...payload.user,
+            ...("email" in payload.user ? { email: payload.user.email?.trim() || null } : {}),
+            ...("notificationSettings" in payload.user ? { notificationSettings: notificationSettingsOf(payload.user.notificationSettings ?? null) } : {}),
+          };
           let user = await User.updateOne({ id: auth.userId }, values)
           // not awaited: a module passing the change on (an external system) does not hold the answer
           void emitter.emit("http-api:user-updated", user, payload.user);
