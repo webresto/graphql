@@ -185,7 +185,10 @@ export default {
             }
           }
           
-          order.personsCount =  data.personsCount ? data.personsCount+"" : "";
+          // Not passed: keep what orderUpdate set (cutlery chosen in the cart)
+          if (data.personsCount !== undefined) {
+            order.personsCount = data.personsCount ? data.personsCount + "" : "";
+          }
           if (data.comment) order.comment = data.comment;
 
           order.date = data.date;

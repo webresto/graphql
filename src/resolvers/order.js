@@ -90,6 +90,8 @@ graphqlHelper_2.default.addType(`#graphql
     promotionCodeString: String
     address: AddressInput
     pickupPoint: String
+    """Number of persons (cutlery sets); 0 or null clears it"""
+    personsCount: Int
   }
   `);
 graphqlHelper_2.default.addType(`#graphql
@@ -395,6 +397,13 @@ exports.default = {
                     if (order.paymentMethodId) {
                         orderUpd['paymentMethodId'] = order.paymentMethodId;
                         orderToCartState = true;
+                    }
+                    // Persons (cutlery sets) do not change the cart, the order keeps its state
+                    if (order.personsCount !== undefined) {
+                        if (order.personsCount !== null && order.personsCount < 0) {
+                            throw `personsCount must not be negative`;
+                        }
+                        orderUpd['personsCount'] = order.personsCount ? String(order.personsCount) : "";
                     }
                     if (order.promotionCodeString || order.promotionCodeString === "") {
                         await Order.applyPromotionCode({ id: order.id }, order.promotionCodeString);
