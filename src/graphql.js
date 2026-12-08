@@ -186,6 +186,8 @@ exports.default = {
         item: String
         "Server message for current delivery"
         message: String
+        "Basket sum from which delivery to this address is free; null: no threshold"
+        freeDeliveryFrom: Float
       }`);
         helper.addToReplaceList("Order.delivery", "delivery: OrderDeliveryState");
         const { typeDefs, resolvers } = helper.getSchema();

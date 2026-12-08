@@ -199,6 +199,8 @@ export default {
         item: String
         "Server message for current delivery"
         message: String
+        "Basket sum from which delivery to this address is free; null: no threshold"
+        freeDeliveryFrom: Float
       }`
     );
     
