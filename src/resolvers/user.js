@@ -29,7 +29,7 @@ graphqlHelper_1.default.addType(`#graphql
     customFields: Json
     "the contact email of the profile, never a way in; an empty one clears it"
     email: String
-    "the notifications switched off in the profile, by switch (order-status, promo, bonus): order-status false and so on; another key is left out"
+    "the notifications switched off in the profile, by switch (promo, bonus): promo false and so on; another key is left out - the state of an order has no switch, it always goes"
     notificationSettings: Json
   }
   `);
