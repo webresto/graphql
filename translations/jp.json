@@ -45,6 +45,8 @@
     "No kitchen delivers to this address now": "現在この住所へはお届けしていません",
     "Not enough bonuses: %s available": "ボーナスが不足しています: 利用可能 %s",
     "Paying with bonuses is not available now": "現在ボーナスでのお支払いはご利用いただけません",
+    "The site is under maintenance - orders are not taken now": "サイトはメンテナンス中のため、現在ご注文を承っておりません",
+    "This order cannot be placed under the terms of its promotion": "このご注文はキャンペーンの条件によりお受けできません",
     "No point of Street": "住所（通り）が指定されていません",
     "The order date is not valid": "注文日時が正しくありません",
     "The order has already been paid": "この注文は支払い済みです",

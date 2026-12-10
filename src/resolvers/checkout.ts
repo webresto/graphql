@@ -363,6 +363,12 @@ export default {
             // The RMS that cooks the order refused it, in its own words for the customer: its stop list, its least
             // sum, its zones and times
             message.message = e.error;
+          } else if (e.code === 31) {
+            // a maintenance of the site is on (Maintenance): no order is taken
+            message.message = context.i18n.__("The site is under maintenance - orders are not taken now");
+          } else if (e.code === 32) {
+            // a promotion of the order marked it as one that cannot be ordered (promotionUnorderable)
+            message.message = context.i18n.__("This order cannot be placed under the terms of its promotion");
           }
 
           order = await Order.populate(data.orderId);

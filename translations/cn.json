@@ -45,6 +45,8 @@
     "No kitchen delivers to this address now": "目前我们不配送到此地址",
     "Not enough bonuses: %s available": "积分不足：可用 %s",
     "Paying with bonuses is not available now": "目前无法使用积分支付",
+    "The site is under maintenance - orders are not taken now": "网站正在维护，目前不接受订单",
+    "This order cannot be placed under the terms of its promotion": "根据促销条款，此订单无法下单",
     "No point of Street": "未指定街道",
     "The order date is not valid": "订单日期无效",
     "The order has already been paid": "订单已支付",

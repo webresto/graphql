@@ -45,6 +45,8 @@
 	"No kitchen delivers to this address now": "Зараз ми не доставляємо на цю адресу",
 	"Not enough bonuses: %s available": "Недостатньо бонусів: доступно %s",
 	"Paying with bonuses is not available now": "Оплата бонусами зараз недоступна",
+	"The site is under maintenance - orders are not taken now": "На сайті тривають технічні роботи — замовлення зараз не приймаються",
+	"This order cannot be placed under the terms of its promotion": "Це замовлення не можна оформити за умовами акції",
 	"No point of Street": "Не вказано вулицю",
 	"The order date is not valid": "Дату замовлення вказано неправильно",
 	"The order has already been paid": "Замовлення вже оплачено",
