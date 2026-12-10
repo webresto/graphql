@@ -281,8 +281,8 @@ export default {
             message: typeof e?.error === "string"
               ? context.i18n.__(e.error)
               : context.i18n.__("It was not possible to check the order"),
-            // The text below is translated and is not a contract; the code is. formatError drops
-            // `extensions`, so the refusal says it here, in the answer the storefront reads.
+            // The text below is translated and is not a contract; the code is. A refusal of check is no
+            // error with `extensions` of its own, so it says it here, in the answer the storefront reads.
             code: typeof e?.code === "number" ? e.code : null,
           } as Message & { code: number | null };
           if (e.code === 0) {

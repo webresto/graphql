@@ -469,10 +469,14 @@ exports.default = {
                     },
                 },
                 formatError: (error) => {
+                    // A refusal that says why by a code carries `extensions` of its own (productRefusal of Order of the core):
+                    // the storefront branches on them. Apollo's own (the exception, its stack) are not passed.
+                    const own = error.originalError?.extensions;
                     const graphQLFormattedError = {
                         message: error.message,
                         locations: process.env.NODE_ENV !== "production" ? error.locations ?? error.extensions.exception.stacktrace ?? null : null,
-                        path: error.path
+                        path: error.path,
+                        ...(own && typeof own === "object" ? { extensions: own } : {}),
                     };
                     sails.log.error('GraphQL Error:', graphQLFormattedError);
                     sails.log.error(error.locations ?? error.extensions.exception.stacktrace);
