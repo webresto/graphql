@@ -4,6 +4,8 @@ export interface Message {
   id?: string
   message?: string
   deviceId: string
+  code?: number
+  data?: unknown
 }
 
 export interface Action {

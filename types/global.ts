@@ -48,7 +48,7 @@ declare global {
     "http-api:before-response-order-add-dish": [Order]
     "http-api:before-response-order": [Order]
     "graphql-return-bonus-program": [string, BonusProgram[]]
-    "send-message": [{deviceId: string, type: string, title: string, message?: string}]
+    "send-message": [{deviceId: string, type: string, title: string, message?: string, code?: number, data?: unknown}]
   }
 
   interface SettingList {

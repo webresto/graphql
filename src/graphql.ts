@@ -129,8 +129,10 @@ export default {
       title: String
       type: String
       message: String
-      """The code of the refusal of checkOrder (Order.check of the core: 1 - no name, 2 - no phone, 5 - no address, 15 - the date is past…); the text is translated, the code is what a storefront can branch on. Null otherwise."""
+      """The code of the refusal of checkOrder (Order.check of the core: 1 - no name, 2 - no phone, 5 - no address, 15 - the date is past…), or 100 - a recount took products out of the cart (subscription message, data); the text is translated, the code is what a storefront can branch on. Null otherwise."""
       code: Int
+      """Of the code 100: { orderId, dishes: [{ id, name, amount }] }, amount - the pieces taken out. Null otherwise."""
+      data: Json
     }
     type Action {
       id: String
