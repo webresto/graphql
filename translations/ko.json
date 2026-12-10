@@ -45,6 +45,8 @@
     "No kitchen delivers to this address now": "지금은 이 주소로 배달하지 않습니다",
     "Not enough bonuses: %s available": "보너스가 부족합니다: 사용 가능 %s",
     "Paying with bonuses is not available now": "지금은 보너스로 결제할 수 없습니다",
+    "The site is under maintenance - orders are not taken now": "사이트 점검 중이라 지금은 주문을 받지 않습니다",
+    "This order cannot be placed under the terms of its promotion": "이 주문은 프로모션 조건에 따라 접수할 수 없습니다",
     "No point of Street": "도로가 입력되지 않았습니다",
     "The order date is not valid": "주문 날짜가 올바르지 않습니다",
     "The order has already been paid": "이미 결제된 주문입니다",

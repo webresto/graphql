@@ -262,8 +262,8 @@ exports.default = {
                         message: typeof e?.error === "string"
                             ? context.i18n.__(e.error)
                             : context.i18n.__("It was not possible to check the order"),
-                        // The text below is translated and is not a contract; the code is. formatError drops
-                        // `extensions`, so the refusal says it here, in the answer the storefront reads.
+                        // The text below is translated and is not a contract; the code is. A refusal of check is no
+                        // error with `extensions` of its own, so it says it here, in the answer the storefront reads.
                         code: typeof e?.code === "number" ? e.code : null,
                     };
                     if (e.code === 0) {
@@ -372,6 +372,14 @@ exports.default = {
                         // The RMS that cooks the order refused it, in its own words for the customer: its stop list, its least
                         // sum, its zones and times
                         message.message = e.error;
+                    }
+                    else if (e.code === 31) {
+                        // a maintenance of the site is on (Maintenance): no order is taken
+                        message.message = context.i18n.__("The site is under maintenance - orders are not taken now");
+                    }
+                    else if (e.code === 32) {
+                        // a promotion of the order marked it as one that cannot be ordered (promotionUnorderable)
+                        message.message = context.i18n.__("This order cannot be placed under the terms of its promotion");
                     }
                     order = await Order.populate(data.orderId);
                     sails.log.error(`GQL > [checkOrder]`, e, args);

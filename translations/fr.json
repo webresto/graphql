@@ -45,6 +45,8 @@
     "No kitchen delivers to this address now": "Nous ne livrons pas cette adresse pour le moment",
     "Not enough bonuses: %s available": "Bonus insuffisants : %s disponibles",
     "Paying with bonuses is not available now": "Le paiement avec des bonus n'est pas disponible pour le moment",
+    "The site is under maintenance - orders are not taken now": "Le site est en maintenance : les commandes ne sont pas acceptées pour le moment",
+    "This order cannot be placed under the terms of its promotion": "Cette commande ne peut pas être passée selon les conditions de sa promotion",
     "No point of Street": "Rue non indiquée",
     "The order date is not valid": "La date de la commande n'est pas valide",
     "The order has already been paid": "La commande est déjà payée",

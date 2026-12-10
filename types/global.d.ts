@@ -44,6 +44,8 @@ declare global {
             type: string;
             title: string;
             message?: string;
+            code?: number;
+            data?: unknown;
         }];
     }
     interface SettingList {

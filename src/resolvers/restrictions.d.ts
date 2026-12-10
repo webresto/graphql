@@ -23,8 +23,8 @@ declare const _default: {
         cities: () => Promise<import("@webresto/core/models/City").CityRecord[]>;
         /**
          * Lets the client show the login screen *before* the first dish instead of learning the
-         * policy from a failed mutation: formatError strips `extensions`, so the refusal from
-         * getNewCart/addDish carries no code the client could branch on.
+         * policy from a failed mutation: the refusal of getNewCart carries no code the client could
+         * branch on.
          *
          * The effective value, not the raw setting: while no sign-in method is enabled the core
          * ignores the flag (require-auth-for-cart.md §3.5), and a client told otherwise would

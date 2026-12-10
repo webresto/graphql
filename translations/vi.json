@@ -45,6 +45,8 @@
     "No kitchen delivers to this address now": "Hiện chúng tôi không giao đến địa chỉ này",
     "Not enough bonuses: %s available": "Không đủ điểm thưởng: còn %s",
     "Paying with bonuses is not available now": "Hiện không thể thanh toán bằng điểm thưởng",
+    "The site is under maintenance - orders are not taken now": "Trang web đang bảo trì, hiện không nhận đơn hàng",
+    "This order cannot be placed under the terms of its promotion": "Không thể đặt đơn hàng này theo điều kiện của chương trình khuyến mãi",
     "No point of Street": "Chưa chỉ rõ tên đường",
     "The order date is not valid": "Ngày đặt hàng không hợp lệ",
     "The order has already been paid": "Đơn hàng đã được thanh toán",

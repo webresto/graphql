@@ -45,6 +45,8 @@
   "No kitchen delivers to this address now": "Сейчас мы не доставляем на этот адрес",
   "Not enough bonuses: %s available": "Недостаточно бонусов: доступно %s",
   "Paying with bonuses is not available now": "Оплата бонусами сейчас недоступна",
+  "The site is under maintenance - orders are not taken now": "На сайте идут технические работы — заказы сейчас не принимаются",
+  "This order cannot be placed under the terms of its promotion": "Этот заказ нельзя оформить по условиям акции",
   "Coordinates not found": "Координаты не найдены",
   "Outside the delivery area": "За пределами зоны доставки",
   "Delivery is not available": "Доставка недоступна",
