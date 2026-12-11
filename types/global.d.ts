@@ -51,9 +51,7 @@ declare global {
     interface SettingList {
         JWT_SECRET: string;
         PASS_ORDERS_ERRORS: boolean;
-        RECOMMENDED_GROUPID_FOR_ORDER: string;
         RECOMMENDED_GROUPID_FOR_DISHES: string;
-        RECOMMENDED_FORCE_DISHES: string;
         CAPTCHA_TYPE: string;
         CUSTOM_FIELDS: string[];
     }
