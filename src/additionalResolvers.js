@@ -116,6 +116,16 @@ exports.additionalResolver = {
         }
     },
     Dish: {
+        /**
+         * @deprecated legacy field for apps built before 2.6 (see graphql.ts). Derived from parentGroup:
+         * the model no longer stores groupId, parentGroup is a string id or a populated Group.
+         */
+        groupId: (parent) => {
+            const group = parent.parentGroup;
+            if (!group)
+                return null;
+            return typeof group === "object" ? (group.id ?? null) : group;
+        },
         parentGroup: async (parent, args, context, info) => {
             if (!parent.parentGroup)
                 return;

@@ -46,6 +46,10 @@ export declare const additionalResolver: {
         }, args: any) => Promise<any>;
     };
     Dish: {
+        /** @deprecated legacy field for apps built before 2.6, derived from parentGroup */
+        groupId: (parent: {
+            parentGroup?: any;
+        }) => any;
         parentGroup: (parent: {
             parentGroup: any;
         }, args: any, context: {

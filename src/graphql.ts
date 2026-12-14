@@ -189,6 +189,12 @@ export default {
      */
     helper.addCustomField("Dish", "discountAmount: Float");
     helper.addCustomField("Dish", "discountType: String");
+    /**
+     * @deprecated Dish.groupId was dropped from the core model in 2.6 (core c8edb7bf). The field stays in the
+     * schema only for mobile apps built before 2.6, whose menu query still asks for it: without it the
+     * whole query fails with 400. The value is derived from Dish.parentGroup. New clients: use parentGroup { id }.
+     */
+    helper.addCustomField("Dish", "groupId: String @deprecated(reason: \"Removed from core in 2.6; kept so apps built before 2.6 can still load the menu. Use parentGroup { id } instead.\")");
 
     /**
      * @deprecated ??? 
