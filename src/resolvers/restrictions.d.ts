@@ -33,6 +33,14 @@ declare const _default: {
          * send the guest to a login screen with nothing on it.
          */
         requireAuthForCart: () => Promise<boolean>;
+        /**
+         * Lets the client show the price and the free sets before cutlery is in the cart: the order
+         * has the line (addedBy "cutlery") only after the guest has chosen the number of persons.
+         */
+        cutlery: () => Promise<{
+            dish: import("@webresto/core/models/Dish").DishRecord;
+            freeCount: number;
+        }>;
         city: () => Promise<import("@webresto/core").CityRecord>;
         multipleCities: () => Promise<boolean>;
         user: () => {};

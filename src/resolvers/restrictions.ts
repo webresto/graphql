@@ -2,6 +2,7 @@ import slugify from "slugify";
 import graphqlHelper from "../../lib/graphqlHelper";
 import { TimeZoneIdentifier } from "@webresto/worktime"
 import AuthService from "@webresto/core/libs/AuthService";
+import { getCutleryDish } from "@webresto/core/lib/order/Cutlery";
 graphqlHelper.addType(`#graphql
   type UserRestrictions {
     "Indicate main login field"
@@ -27,6 +28,13 @@ graphqlHelper.addType(`#graphql
 
     "OTP code Length"
     OTPlength: Int
+  }
+  """Cutlery the server adds to the order as a dish, one set per person (Order.personsCount)"""
+  type CutleryRestrictions {
+    "Sets free of charge in one order; the sets above are charged at the price of the dish"
+    freeCount: Int
+    "One cutlery set"
+    dish: Dish
   }
   type Restrictions {
      "graphql scehma backward compatibility version"
@@ -69,6 +77,9 @@ graphqlHelper.addType(`#graphql
 
       "A cart can only be created and filled by an authenticated user"
       requireAuthForCart: Boolean
+
+      "null: the server does not add cutlery to the order as a dish"
+      cutlery: CutleryRestrictions
 
       "City for current restoapp server"  
       city: City
@@ -150,6 +161,17 @@ export default {
          */
         requireAuthForCart: async () => {
             return await AuthService.cartRequiresAuth();
+        },
+        /**
+         * Lets the client show the price and the free sets before cutlery is in the cart: the order
+         * has the line (addedBy "cutlery") only after the guest has chosen the number of persons.
+         */
+        cutlery: async () => {
+            if (!await Settings.get("ORDER_CUTLERY_AS_DISH")) return null;
+            const dish = await getCutleryDish(await Settings.get("ORDER_CUTLERY_DISH_ID"));
+            if (!dish) return null;
+            const freeCount = Number(await Settings.get("ORDER_CUTLERY_FREE_COUNT"));
+            return { dish, freeCount: Number.isInteger(freeCount) && freeCount >= 0 ? freeCount : 0 };
         },
         city: async () => {
             let cityName = await Settings.get("CITY") as string;
