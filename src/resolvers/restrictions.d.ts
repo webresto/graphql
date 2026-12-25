@@ -40,6 +40,7 @@ declare const _default: {
         cutlery: () => Promise<{
             dish: import("@webresto/core/models/Dish").DishRecord;
             freeCount: number;
+            byDefault: boolean;
         }>;
         city: () => Promise<import("@webresto/core").CityRecord>;
         multipleCities: () => Promise<boolean>;

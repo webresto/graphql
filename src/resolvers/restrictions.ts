@@ -35,6 +35,8 @@ graphqlHelper.addType(`#graphql
     freeCount: Int
     "One cutlery set"
     dish: Dish
+    "The client adds cutlery to the cart by itself; false: only when the guest asks for it"
+    byDefault: Boolean
   }
   type Restrictions {
      "graphql scehma backward compatibility version"
@@ -171,7 +173,11 @@ export default {
             const dish = await getCutleryDish(await Settings.get("ORDER_CUTLERY_DISH_ID"));
             if (!dish) return null;
             const freeCount = Number(await Settings.get("ORDER_CUTLERY_FREE_COUNT"));
-            return { dish, freeCount: Number.isInteger(freeCount) && freeCount >= 0 ? freeCount : 0 };
+            return {
+                dish,
+                freeCount: Number.isInteger(freeCount) && freeCount >= 0 ? freeCount : 0,
+                byDefault: !!await Settings.get("ORDER_CUTLERY_BY_DEFAULT"),
+            };
         },
         city: async () => {
             let cityName = await Settings.get("CITY") as string;
